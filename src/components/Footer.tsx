@@ -25,6 +25,7 @@ export const Footer: React.FC<FooterProps> = ({ setActivePage }) => {
             <div className={styles.col}>
                  <h4 className={styles.sectionTitle}>Connect</h4>
                  <a href="https://www.linkedin.com/in/alexanderzeh/" target="_blank" rel="noopener noreferrer" className={styles.link}>LinkedIn</a>
+                 <a href="https://github.com/dmos/portfolio-public" target="_blank" rel="noopener noreferrer" className={styles.link}>View source</a>
             </div>
         </div>
         <div className={styles.bottomBar}>
