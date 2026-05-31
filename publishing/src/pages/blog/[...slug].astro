@@ -1,0 +1,67 @@
+---
+import { getCollection, render } from 'astro:content';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.data.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const canonical = new URL(`/blog/${post.data.slug}/`, Astro.site).href;
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const metaParts = [
+  post.data.format,
+  post.data.category,
+  ...(post.data.tags ?? []),
+  post.data.series,
+].filter(Boolean);
+---
+
+<BlogLayout
+  title={post.data.title}
+  description={post.data.description ?? post.data.title}
+  canonical={canonical}
+  type="article"
+  pubDate={post.data.pubDate}
+  updatedDate={post.data.updatedDate}
+>
+  <main class="page">
+    <article>
+      <header class="post-header">
+        <p class="post-eyebrow">Alexander Zeh</p>
+        <h1 class="post-title">{post.data.title}</h1>
+        {post.data.description && <p class="post-subtitle">{post.data.description}</p>}
+        <div class="post-meta">
+          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+          {post.data.updatedDate && (
+            <time datetime={post.data.updatedDate.toISOString()}>
+              Updated {formatDate(post.data.updatedDate)}
+            </time>
+          )}
+        </div>
+      </header>
+
+      {post.data.origin && <p class="post-origin">{post.data.origin}</p>}
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {metaParts.length > 0 && (
+        <footer class="post-footer">
+          {metaParts.map((part) => (
+            <span>{part}</span>
+          ))}
+        </footer>
+      )}
+    </article>
+  </main>
+</BlogLayout>

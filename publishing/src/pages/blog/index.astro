@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BlogLayout
+  title="Smoke and Mirrors"
+  description="Vision without action is hallucination. Misguided action is just an expensive hobby."
+  canonical="https://alexzeh.com/blog/"
+>
+  <main class="page">
+    <h1 class="page-title">Smoke and Mirrors</h1>
+    <div class="page-intro">
+      <p>Vision without action is hallucination. Misguided action is just an expensive hobby.</p>
+      <p>
+        Smoke and Mirrors is where Alexander Zeh writes about why product organizations get trapped
+        between hallucination and misguided action, and how to build a way out.
+      </p>
+    </div>
+
+    {posts.length === 0 ? (
+      <p>No posts yet.</p>
+    ) : (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li class="post-list-item">
+            <div class="post-list-meta">
+              <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+              {post.data.series && <span>{post.data.series}</span>}
+              <span>{post.data.format}</span>
+            </div>
+            <h2 class="post-list-title">
+              <a href={`/blog/${post.data.slug}/`}>{post.data.title}</a>
+            </h2>
+            {post.data.description && <p class="post-list-desc">{post.data.description}</p>}
+          </li>
+        ))}
+      </ul>
+    )}
+  </main>
+</BlogLayout>

@@ -1,0 +1,33 @@
+---
+import { getEntry, render } from 'astro:content';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+
+const about = await getEntry('pages', 'about');
+if (!about) {
+  throw new Error('Missing publishing/src/content/pages/about.md — run npm run publish:blog with VAULT_PATH set');
+}
+
+const { Content } = await render(about);
+const description = about.data.description ?? 'About Smoke and Mirrors — writing on design leadership by Alex Zeh.';
+const photo = about.data.photo;
+const photoAlt = about.data.photoAlt ?? 'Alex Zeh';
+const photoCaption = about.data.photoCaption ?? 'Alexander Zeh';
+---
+
+<BlogLayout title="About" description={description} canonical="https://alexzeh.com/blog/about/">
+  <main class="page">
+    <div class="about-grid">
+      <div class="prose about-prose">
+        <Content />
+      </div>
+      {photo && (
+        <aside class="about-photo">
+          <figure class="profile-portrait">
+            <img src={`/images/blog/${encodeURIComponent(photo)}`} alt={photoAlt} loading="lazy" decoding="async" />
+            <figcaption>{photoCaption}</figcaption>
+          </figure>
+        </aside>
+      )}
+    </div>
+  </main>
+</BlogLayout>

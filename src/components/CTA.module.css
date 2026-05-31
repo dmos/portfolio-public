@@ -1,0 +1,44 @@
+.container {
+  /* Inherits text color from parent (Footer) */
+}
+
+.title {
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+  margin-bottom: var(--space-4);
+}
+
+.description {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-6);
+  font-weight: var(--weight-medium);
+}
+
+.form {
+  display: flex;
+  border-bottom: var(--border-width-2) solid var(--color-brand-peach);
+  padding-bottom: var(--space-2);
+}
+
+.input {
+  background-color: transparent;
+  border: none;
+  outline: none;
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  width: 100%;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.input::placeholder {
+  color: rgba(253, 178, 171, 0.3);
+}
+
+.submitButton {
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+}
+

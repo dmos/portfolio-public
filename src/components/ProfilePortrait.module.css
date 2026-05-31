@@ -1,0 +1,22 @@
+.portrait {
+  margin: 0;
+  width: 100%;
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
+  display: block;
+  border: var(--border-width-2) solid var(--color-brand-indigo);
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: var(--space-3) 0 0;
+  color: var(--color-brand-indigo);
+}

@@ -1,0 +1,40 @@
+{
+  "name": "copy-of-alex-zeh---design-executive-portfolio",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "sync:content": "node scripts/sync-content.mjs",
+    "validate:content": "node scripts/validate-content.mjs",
+    "validate:blog": "node scripts/validate-blog.mjs",
+    "publish": "npm run sync:content && npm run publish:blog",
+    "typecheck": "tsc --noEmit",
+    "prebuild": "npm run sync:content && npm run publish:blog && npm run validate:content && npm run validate:blog && npm run typecheck",
+    "build": "vite build && npm run build:publishing && node scripts/merge-dist.mjs",
+    "preview": "vite preview",
+    "publish:blog": "node scripts/publish-blog.mjs",
+    "build:publishing": "astro build --root publishing",
+    "dev:blog": "astro dev --root publishing --port 4321 --host 127.0.0.1 --strictPort"
+  },
+  "dependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@vercel/analytics": "^1.6.1",
+    "gray-matter": "^4.0.3",
+    "js-yaml": "^4.1.1",
+    "lucide-react": "^0.555.0",
+    "marked": "^17.0.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@astrojs/rss": "^4.0.18",
+    "@types/node": "^22.14.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "astro": "^6.3.8",
+    "remark-gfm": "^4.0.1",
+    "typescript": "~5.8.2",
+    "unist-util-visit": "^5.1.0",
+    "vite": "^6.2.0"
+  }
+}

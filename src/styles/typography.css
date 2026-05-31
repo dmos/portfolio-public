@@ -1,0 +1,59 @@
+/* Semantic Typography Utility Classes */
+
+.text-display {
+  font-size: var(--text-display);
+  line-height: 0.95;
+  font-weight: var(--weight-black);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.text-h1 {
+  font-size: var(--text-6xl);
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.text-h2 {
+  font-size: var(--text-5xl);
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.text-h3 {
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.01em;
+}
+
+.text-body-lg {
+  font-size: var(--text-3xl);
+  line-height: var(--leading-snug);
+  font-weight: var(--weight-medium);
+}
+
+.text-body {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: var(--weight-regular);
+}
+
+.text-eyebrow {
+  font-size: var(--text-label);
+  line-height: 1;
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+}
+
+.text-caption {
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+}

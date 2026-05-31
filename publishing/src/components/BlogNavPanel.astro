@@ -1,0 +1,105 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  currentPath: string;
+  variant?: 'sidebar' | 'overlay';
+}
+
+const { posts, currentPath, variant = 'sidebar' } = Astro.props;
+const isOverlay = variant === 'overlay';
+
+const isActive = (href: string) => {
+  const path = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
+  const target = href.endsWith('/') ? href : `${href}/`;
+  return path === target || (target !== '/blog/' && path.startsWith(target));
+};
+
+const archiveMap = new Map<string, { label: string; count: number }>();
+for (const post of posts) {
+  const d = post.data.pubDate;
+  const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  const label = d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  const existing = archiveMap.get(key);
+  if (existing) {
+    existing.count += 1;
+  } else {
+    archiveMap.set(key, { label, count: 1 });
+  }
+}
+const archives = [...archiveMap.entries()]
+  .sort(([a], [b]) => b.localeCompare(a))
+  .map(([, v]) => v);
+
+const navLinkClass = isOverlay ? 'blog-menu-nav-link' : 'blog-sidebar-link';
+const postLinkClass = isOverlay ? 'blog-menu-post-link' : 'blog-sidebar-post-link';
+const sectionClass = isOverlay ? 'blog-menu-section' : 'blog-sidebar-section';
+const headingClass = isOverlay ? 'blog-menu-section-label' : 'blog-sidebar-heading';
+const postListClass = isOverlay ? 'blog-menu-post-list' : 'blog-sidebar-posts';
+const archiveListClass = isOverlay ? 'blog-menu-archive-list' : 'blog-sidebar-archives';
+const archiveItemClass = isOverlay ? 'blog-menu-archive-item' : 'blog-sidebar-archive-item';
+const navClass = isOverlay ? 'blog-menu-nav' : 'blog-sidebar-nav';
+const navListClass = isOverlay ? 'blog-menu-nav-list' : 'blog-sidebar-links';
+const navItems = [
+  { href: '/blog/about/', label: 'About' },
+  { href: '/', label: 'Portfolio' },
+  { href: '/blog/rss.xml', label: 'RSS' },
+];
+---
+
+<div class:list={['blog-nav-panel', { 'blog-nav-panel--overlay': isOverlay }]}>
+  {!isOverlay && (
+    <div class="blog-sidebar-brand">
+      <a href="/blog/" class:list={['blog-sidebar-title', { 'is-active': isActive('/blog/') }]}>
+        Smoke and Mirrors
+      </a>
+      <p class="blog-sidebar-tagline">A weblog by Alex Zeh.</p>
+    </div>
+  )}
+
+  <nav class={navClass} aria-label="Blog sections">
+    <ul class={navListClass}>
+      {navItems.map((item, index) => (
+        <li>
+          <a href={item.href} class:list={[navLinkClass, { 'is-active': isActive(item.href) }]}>
+            {isOverlay && <span class="blog-menu-nav-number">0{index + 1}</span>}
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <section class={sectionClass}>
+    <h2 class={headingClass}>Recent posts</h2>
+    <ul class={postListClass}>
+      {posts.map((post) => {
+        const href = `/blog/${post.data.slug}/`;
+        return (
+          <li>
+            <a href={href} class:list={[postLinkClass, { 'is-active': isActive(href) }]}>
+              {post.data.title}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  {archives.length > 0 && (
+    <section class={sectionClass}>
+      <h2 class={headingClass}>Archives</h2>
+      <ul class={archiveListClass}>
+        {archives.map((entry) => (
+          <li>
+            <span class={archiveItemClass}>
+              {entry.label}
+              <span class="blog-sidebar-archive-count">({entry.count})</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</div>

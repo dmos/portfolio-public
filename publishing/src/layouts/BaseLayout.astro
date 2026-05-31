@@ -1,0 +1,99 @@
+---
+import '../styles/blog.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  type?: 'website' | 'article';
+  pubDate?: Date;
+  updatedDate?: Date;
+  blogMenu?: boolean;
+}
+
+const {
+  title,
+  description = 'Writing on design leadership, intent, and systems judgment — Alex Zeh.',
+  canonical,
+  type = 'website',
+  pubDate,
+  updatedDate,
+  blogMenu = false,
+} = Astro.props;
+
+const pageTitle = title === 'Smoke and Mirrors' ? 'Smoke and Mirrors · Alex Zeh' : `${title} · Alex Zeh · Blog`;
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/images/blog/og-default.png', Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Alex Zeh" />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    {pubDate && <meta property="article:published_time" content={pubDate.toISOString()} />}
+    {updatedDate && <meta property="article:modified_time" content={updatedDate.toISOString()} />}
+    <link rel="alternate" type="application/rss+xml" title="Alex Zeh · Blog" href="/blog/rss.xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      {blogMenu ? (
+        <div class="header-menu-wrapper">
+          <button
+            type="button"
+            class="header-menu-button"
+            data-blog-menu-open
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="blog-menu-overlay"
+          >
+            <div class="header-menu-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                ></path>
+              </svg>
+            </div>
+            <span class="header-menu-text">Menu</span>
+          </button>
+        </div>
+      ) : (
+        <div class="header-menu-wrapper" aria-hidden="true"></div>
+      )}
+      <div class="site-actions">
+        <a href="/" class="site-action-link">Portfolio</a>
+        <a
+          href="https://www.linkedin.com/in/alexanderzeh/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="site-action-link"
+        >
+          LinkedIn
+        </a>
+        <a href="mailto:hi@alexzeh.com?subject=Contact%20Alexander%20Zeh" class="site-contact-button">
+          Contact
+        </a>
+      </div>
+    </header>
+    <slot />
+    <footer class="site-footer">
+      <p class="site-footer-label">Subscribe</p>
+      <p class="site-footer-text">
+        <a href="/blog/rss.xml">RSS feed</a>
+        <span class="site-footer-sep" aria-hidden="true">·</span>
+        add to Feedly, NetNewsWire, or any reader
+      </p>
+    </footer>
+  </body>
+</html>

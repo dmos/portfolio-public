@@ -1,0 +1,88 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import BlogNavPanel from '../components/BlogNavPanel.astro';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  type?: 'website' | 'article';
+  pubDate?: Date;
+  updatedDate?: Date;
+}
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const currentPath = Astro.url.pathname;
+---
+
+<BaseLayout {...Astro.props} blogMenu>
+  <div
+    id="blog-menu-overlay"
+    class="blog-menu-overlay"
+    data-blog-menu-overlay
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-label="Blog menu"
+  >
+    <div class="blog-menu-overlay-header">
+      <button type="button" class="blog-menu-close" data-blog-menu-close aria-label="Close menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M18 6L6 18M6 6l12 12"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="blog-menu-overlay-body">
+      <BlogNavPanel posts={posts} currentPath={currentPath} variant="overlay" />
+    </div>
+  </div>
+
+  <div class="blog-shell">
+    <slot />
+  </div>
+</BaseLayout>
+
+<script>
+  function initBlogMenu() {
+    const openBtn = document.querySelector('[data-blog-menu-open]');
+    const closeBtn = document.querySelector('[data-blog-menu-close]');
+    const overlay = document.querySelector('[data-blog-menu-overlay]');
+    if (!openBtn || !closeBtn || !overlay) return;
+
+    const show = () => {
+      overlay.hidden = false;
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('blog-menu-open');
+      closeBtn.focus();
+    };
+
+    const hide = () => {
+      overlay.hidden = true;
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('blog-menu-open');
+      openBtn.focus();
+    };
+
+    openBtn.addEventListener('click', show);
+    closeBtn.addEventListener('click', hide);
+
+    overlay.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', hide);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !overlay.hidden) hide();
+    });
+  }
+
+  initBlogMenu();
+  document.addEventListener('astro:page-load', initBlogMenu);
+</script>
