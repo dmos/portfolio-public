@@ -2,17 +2,13 @@
 
 Live site: **[alexzeh.com](https://alexzeh.com)** — portfolio SPA at `/`, blog at `/blog/`.
 
-This repository is a **curated source snapshot** of that site: React portfolio, Astro blog, content, and sync scripts. It is **not** the deployment pipeline; production builds from a private working repo. What you see here is the shipped result, not every experiment along the way.
-
-The site is the work, not a presentation of it.
+This repository is a **curated snapshot** of that site: React portfolio, Astro blog, content, and sync scripts. It is **not** the deployment pipeline; production builds from a private working repo. What you see here is the shipped result, not every experiment along the way.
 
 ## What this is
 
 A portfolio and blog coded with Claude Code and Cursor. Content is authored in an Obsidian vault and synced into the repo via whitelist scripts — authoring (vault) stays separate from publishing (repo).
 
 If you want to understand how I work in 2026, start with [`scripts/sync-content.mjs`](scripts/sync-content.mjs) and [`publishing/README.md`](publishing/README.md): small pieces of governance with an explicit trust boundary.
-
-The companion repo [Product OS](https://github.com/dmos/design-ops-engine) is the substantive systems answer. This one is proof-of-practice.
 
 ## Stack
 
@@ -53,8 +49,6 @@ public/images/              Case-study and profile assets
 ```
 
 ## About this snapshot
-
-- **One clean history** — no obligation to show every WIP commit.
 - **Same code that ships** — snapshot matches what runs at alexzeh.com.
 - **Issues / PRs welcome** for typos or accessibility; day-to-day development happens elsewhere.
 
